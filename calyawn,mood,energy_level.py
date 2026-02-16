@@ -7,9 +7,8 @@ import numpy as np
 import time
 from collections import deque
 
-# -----------------------
 # Parameters (tune if needed)
-# -----------------------
+
 EAR_THRESH = 0.20            # eye aspect ratio threshold for closed eye
 WINDOW_SECONDS = 30          # time window for PERCLOS
 FPS_EST_DEFAULT = 20         # if camera FPS not available
@@ -19,9 +18,8 @@ YAWN_MAR_THRESH = 0.55       # mouth aspect ratio threshold for yawn (height/wid
 YAWN_COOLDOWN = 3.0          # seconds between counted yawns
 SMILE_WIDTH_RATIO = 0.45     # mouth width / face width threshold to consider "smile"
 
-# -----------------------
 # Helpers
-# -----------------------
+
 mp_face_mesh = mp.solutions.face_mesh
 
 # Eye indices (MediaPipe refined mesh)
@@ -58,9 +56,8 @@ def mouth_bbox_and_mar(landmarks, lip_indices, image_w, image_h):
     center = ((minx + maxx) // 2, (miny + maxy) // 2)
     return (minx, miny, maxx, maxy), mar, width, height, center
 
-# -----------------------
 # Setup
-# -----------------------
+
 face_mesh = mp_face_mesh.FaceMesh(static_image_mode=False,
                                  max_num_faces=1,
                                  refine_landmarks=True,
@@ -94,9 +91,7 @@ cv2.createTrackbar("STOP", "Alertness Monitor", 0, 1, on_stop)
 
 print("Starting camera. Slide STOP to 1 or press 'q' to quit.")
 
-# -----------------------
 # Main loop
-# -----------------------
 while True:
     ret, frame = cap.read()
     if not ret:
@@ -228,4 +223,5 @@ while True:
 cap.release()
 cv2.destroyAllWindows()
 print("Program terminated safely.")
+
 ss
